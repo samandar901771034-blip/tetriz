@@ -17,12 +17,13 @@ export const write = () => { try { localStorage.setItem(KEY, JSON.stringify(ALL)
 export const starsOf = (p, k) => (k ? [k] : KIND).reduce((a, x) => a + Object.values(p.lv[x].st).reduce((s, v) => s + v, 0), 0);
 const bestOf = (p, k) => k === 'fall' ? p.best : p[k].best;
 
-// --- Qiyofalar: kulib turgan toshlar
-const LOOK = [['#ff8a9a', '#d00020', '#7d0013'], ['#7fb0ff', '#0f56ff', '#062f9c'], ['#7fe8a0', '#00992a', '#005a18'], ['#ffe88a', '#f5b400', '#8f5f00'], ['#c79bff', '#7a14d8', '#43007f'], ['#ffc08a', '#ff7200', '#a34300'], ['#a5f0ff', '#12b0d8', '#0a5f78'], ['#ffb3dc', '#f0429c', '#8f1650']];
-const WEAR = ['<path d="M30 24L26 6l12 8 12-12 12 12 12-8-4 18z" fill="#ffd21a" stroke="#a36a00" stroke-width="3" stroke-linejoin="round"/>', '<path d="M24 28C24 8 76 8 76 28L96 32H24z" fill="#e0261a" stroke="#7d0013" stroke-width="3" stroke-linejoin="round"/>', '<path d="M50 24C46 14 48 8 54 2M50 12c-8-8-16-6-18-2 4 6 12 6 18 2z" fill="#5fd35f" stroke="#1f7a2a" stroke-width="3"/>', '<path d="M18 52C14 14 86 14 82 52" fill="none" stroke="#2b3340" stroke-width="7"/><rect x="8" y="46" width="14" height="24" rx="6" fill="#ff4f6a" stroke="#2b3340" stroke-width="3"/><rect x="78" y="46" width="14" height="24" rx="6" fill="#ff4f6a" stroke="#2b3340" stroke-width="3"/>',
-  '<path d="M50 20L26 6v24zM50 20L74 6v24z" fill="#ff6fb5" stroke="#8f1650" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="19" r="6" fill="#fff" stroke="#8f1650" stroke-width="3"/>', '<path d="M20 30L50 -4l30 34z" fill="#3f9cff" stroke="#083f9e" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="-2" r="6" fill="#ffe14a" stroke="#a36a00" stroke-width="2.500"/>', '<path d="M22 28h56l-6-20H28z" fill="#2b3340" stroke="#0d1420" stroke-width="3"/><path d="M12 29h76" stroke="#0d1420" stroke-width="6" stroke-linecap="round"/><path d="M27 21h46" stroke="#e0261a" stroke-width="5"/>', '<path d="M34 26l-6-18 14 10L50 2l8 16 14-10-6 18z" fill="#fff" stroke="#f0429c" stroke-width="3" stroke-linejoin="round"/>'];
+// --- Belgi: ismning birinchi harfi, rangli tosh ustida
+const LOOK = [['#ff6b7c', '#c4001c', '#7f0012', 'Qizil'], ['#5fa0ff', '#0b46d6', '#072d8b', 'Ko‘k'], ['#4fd987', '#008a34', '#005a22', 'Yashil'], ['#ffd34d', '#d99000', '#8d5e00', 'Sariq'], ['#b07aff', '#5a14c4', '#3a0d80', 'Binafsha'], ['#ffa04d', '#e25a00', '#933a00', 'Sabzirang'], ['#5fe0f0', '#0089a8', '#00596d', 'Feruza'], ['#8a9bb0', '#2b3a4e', '#1c2633', 'Po‘lat']];
 let uid = 0;
-export const avatar = i => { const [a, b, c] = LOOK[i % 8], u = ++uid; return `<svg class="av" viewBox="0 -10 100 108"><defs><linearGradient id="av${u}" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><path d="M28 24H72L92 44V72L72 94H28L8 72V44Z" fill="url(#av${u})" stroke="${c}" stroke-width="4" stroke-linejoin="round"/><path d="M28 24L36 38H64L72 24M36 38L8 44M64 38L92 44" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2.500"/><circle cx="35" cy="56" r="9" fill="#fff"/><circle cx="65" cy="56" r="9" fill="#fff"/><circle cx="36" cy="57" r="5" fill="#1b1430"/><circle cx="64" cy="57" r="5" fill="#1b1430"/><circle cx="38" cy="55" r="1.800" fill="#fff"/><circle cx="66" cy="55" r="1.800" fill="#fff"/><path d="M34 72Q50 90 66 72Q50 78 34 72Z" fill="#7a1028" stroke="${c}" stroke-width="2.500" stroke-linejoin="round"/>${WEAR[i % 8]}</svg>`; };
+export const avatar = (i, name) => {
+  const [a, b, c] = LOOK[i % 8], u = ++uid, ch = esc([...String(name || '').trim()][0]?.toUpperCase() || '?'), t = `x="50" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="1000" font-size="57"`;
+  return `<svg class="av" viewBox="0 0 100 100"><defs><linearGradient id="av${u}" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><path d="M30 4H70L96 30V70L70 96H30L4 70V30Z" fill="${c}"/><path d="M31 6H69L94 31V69L69 92H31L6 69V31Z" fill="url(#av${u})"/><path d="M31 6L38 20H62L69 6zM94 31L80 38V62L94 69z" fill="#fff" opacity=".38"/><path d="M31 6L38 20L20 38L6 31zM69 6L62 20L80 38L94 31z" fill="#fff" opacity=".2"/><path d="M6 69L20 62L38 80L31 92zM31 92L38 80H62L69 92zM69 92L62 80L80 62L94 69z" opacity=".16"/><path d="M38 20H62L80 38V62L62 80H38L20 62V38Z" fill="#fff" opacity=".1"/><text ${t} y="72.500" fill="${c}" opacity=".6">${ch}</text><text ${t} y="70" fill="#fff">${ch}</text></svg>`;
+};
 export const COIN = '<svg class="co" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.500" fill="#ffc21a" stroke="#a86200" stroke-width="2"/><circle cx="12" cy="12" r="6.500" fill="none" stroke="#fff3b0" stroke-width="2"/></svg>';
 const STAR = '<svg class="co" viewBox="0 0 24 24"><path d="M12 2l3 6.700 7.300.7-5.500 4.900 1.600 7.200L12 17.700 5.600 21.500l1.600-7.200L1.700 9.400 9 8.700z" fill="#ffd21a" stroke="#a86200" stroke-width="1.500"/></svg>';
 
@@ -62,7 +63,7 @@ export function closePages() { pages.forEach(p => { $(p).hidden = true; }); $('e
 export function show(id) { closePages(); $('home').hidden = true; $(id).hidden = false; api.page(id); document.querySelectorAll('.purse').forEach(e => { e.innerHTML = purse(); }); draw[id](); $(id).querySelector('.body').scrollTop = 0; }
 const draw = {
   players() {
-    $('plist').innerHTML = ALL.list.map((p, i) => `<div class="row${i === ALL.cur ? ' me' : ''}"><button class="pick" data-i="${i}">${avatar(p.face)}<span><b>${esc(p.name || 'Ismsiz')}</b><small>${STAR}${starsOf(p)} ${COIN}${num(p.coins)}</small></span></button><button class="ed" data-e="${i}" aria-label="Tahrirlash"><svg viewBox="0 0 24 24"><path d="M4 20l1-4.500L16 4.500l3.500 3.500-11 11zM13.500 7l3.500 3.500"/></svg></button></div>`).join('') + (ALL.list.length < 8 ? '<button class="w m" id="pAdd">+ Yangi o‘yinchi</button>' : '') + (canIcon() ? '<button class="w o" id="pIcon">Ekranga ikonka qo‘yish</button>' : '');
+    $('plist').innerHTML = ALL.list.map((p, i) => `<div class="row${i === ALL.cur ? ' me' : ''}"><button class="pick" data-i="${i}">${avatar(p.face, p.name)}<span><b>${esc(p.name || 'Ismsiz')}</b><small>${STAR}${starsOf(p)} ${COIN}${num(p.coins)}</small></span></button><button class="ed" data-e="${i}" aria-label="Tahrirlash"><svg viewBox="0 0 24 24"><path d="M4 20l1-4.500L16 4.500l3.500 3.500-11 11zM13.500 7l3.500 3.500"/></svg></button></div>`).join('') + (ALL.list.length < 8 ? '<button class="w m" id="pAdd">+ Yangi o‘yinchi</button>' : '') + (canIcon() ? '<button class="w o" id="pIcon">Ekranga ikonka qo‘yish</button>' : '');
   },
   shop() {
     document.querySelectorAll('#stabs button').forEach(b => b.classList.toggle('on', b.dataset.t === tab)); $('smode').hidden = tab !== 'scene'; $('sview').hidden = tab === 'help';
@@ -80,7 +81,7 @@ const draw = {
   medals() { const n = D.medals.length; $('mcount').textContent = `${n} / ${MEDALS.length}`; $('mlist').innerHTML = MEDALS.map(([id, a, b, c, ic]) => { const ok = D.medals.includes(id); return `<div class="row md2${ok ? ' me' : ' off'}">${typeof ic === 'number' ? face(ic) : ic}<span><b>${a}</b><small>${b}</small></span><em>${ok ? '<svg viewBox="0 0 24 24"><path d="M4 13l5 5L20 6"/></svg>' : COIN + c}</em></div>`; }).join(''); },
   rank() {
     document.querySelectorAll('#rtabs button').forEach(b => b.classList.toggle('on', b.dataset.r === rankBy)); const v = p => rankBy === 'star' ? starsOf(p) : bestOf(p, rankBy);
-    $('rlist').innerHTML = ALL.list.map((p, i) => [p, i]).sort((a, b) => v(b[0]) - v(a[0])).map(([p, i], n) => `<div class="row${i === ALL.cur ? ' me' : ''}"><i class="pl p${n + 1}">${n + 1}</i>${avatar(p.face)}<span><b>${esc(p.name || 'Ismsiz')}</b><small>${Math.max(...KIND.map(k => p.lv[k].open))}-daraja</small></span><em>${rankBy === 'star' ? STAR : ''}${num(v(p))}</em></div>`).join('') + (ALL.list.length < 2 ? '<p class="nt">Yana o‘yinchi qo‘shsangiz, kim birinchiligi shu yerda ko‘rinadi.</p>' : '');
+    $('rlist').innerHTML = ALL.list.map((p, i) => [p, i]).sort((a, b) => v(b[0]) - v(a[0])).map(([p, i], n) => `<div class="row${i === ALL.cur ? ' me' : ''}"><i class="pl p${n + 1}">${n + 1}</i>${avatar(p.face, p.name)}<span><b>${esc(p.name || 'Ismsiz')}</b><small>${Math.max(...KIND.map(k => p.lv[k].open))}-daraja</small></span><em>${rankBy === 'star' ? STAR : ''}${num(v(p))}</em></div>`).join('') + (ALL.list.length < 2 ? '<p class="nt">Yana o‘yinchi qo‘shsangiz, kim birinchiligi shu yerda ko‘rinadi.</p>' : '');
   }
 };
 // Ekranga ikonka: Android o'zi so'raydi, iPhone'da Safari orqali qo'shiladi
@@ -90,12 +91,12 @@ function icon() {
   if (prompt) { prompt.prompt(); prompt = null; return; }
   api.ask('Ekranga ikonka', ios ? '1. Havolani Safari’da oching.\n2. Pastdagi «Ulashish» belgisini bosing (kvadrat va tepaga strelka).\n3. «На экран “Домой”» ni tanlang.\n4. «Добавить» ni bosing.' : '1. Havolani Chrome’da oching.\n2. Tepadagi ⋮ belgisini bosing.\n3. «Добавить на главный экран» ni tanlang.', 'Tushunarli', true, () => {});
 }
-export function chip() { $('chip').innerHTML = `${avatar(D.face)}<span><b>${esc(D.name || 'Ismingiz?')}</b><small>${STAR}${starsOf(D)} ${COIN}${num(D.coins)}</small></span>`; $('bDay').classList.toggle('new', D.day.last !== stamp()); }
+export function chip() { $('chip').innerHTML = `${avatar(D.face, D.name)}<span><b>${esc(D.name || 'Ismingiz?')}</b><small>${STAR}${starsOf(D)} ${COIN}${num(D.coins)}</small></span>`; $('bDay').classList.toggle('new', D.day.last !== stamp()); }
 function use(i) { ALL.cur = i; D = ALL.list[i]; api.keep(); api.changed(); }
 export function edit(i) { // null: yangi o'yinchi
   editing = i; const p = i === null ? null : ALL.list[i]; look = p ? p.face : ALL.list.length % 8; $('eH').textContent = p && p.name ? 'O‘yinchi' : p ? 'Ismingiz nima?' : 'Yangi o‘yinchi'; $('eN').value = p ? p.name : ''; $('eD').hidden = !p || ALL.list.length < 2; faces(); $('edit').hidden = false;
 }
-const faces = () => { $('eF').innerHTML = LOOK.map((_, i) => `<button data-f="${i}" class="${i === look ? 'on' : ''}" aria-label="Qiyofa ${i + 1}">${avatar(i)}</button>`).join(''); };
+const faces = () => { $('eF').innerHTML = LOOK.map((_, i) => `<button data-f="${i}" class="${i === look ? 'on' : ''}" aria-label="${LOOK[i][3]}">${avatar(i, $('eN').value)}</button>`).join(''); };
 
 // --- Yutuqni tekshirish: o'yin har voqeada xabar beradi
 export function note(e = {}) {
@@ -115,6 +116,7 @@ export function setup(a) {
   on('eY', () => { const v = $('eN').value.replace(/\s+/g, ' ').trim().slice(0, 14); if (!v) { $('eN').focus(); return api.play.no(); } if (editing === null) { const p = fill({ name: v, face: look }); ALL.list.push(p); use(ALL.list.length - 1); } else { Object.assign(ALL.list[editing], { name: v, face: look }); api.keep(); } $('eN').blur(); $('edit').hidden = true; if (!$('players').hidden) show('players'); chip(); });
   on('eX', () => { $('eN').blur(); $('edit').hidden = true; });
   on('eD', () => { const p = ALL.list[editing], i = editing; $('edit').hidden = true; api.ask('O‘chirilsinmi?', `${p.name || 'Ismsiz'} o‘yinchining hamma yulduzi va tangasi o‘chadi. Qaytarib bo‘lmaydi.`, 'Yo‘q, qolsin', true, () => {}, 'Ha, o‘chirilsin', () => { const me = D; ALL.list.splice(i, 1); const at = ALL.list.indexOf(me); use(at < 0 ? 0 : at); show('players'); }); });
+  $('eN').addEventListener('input', faces);                       // harf yozilayotganda yangilanadi
   $('eN').addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') $('eY').click(); });
   pick('stabs', 'button', b => { tab = b.dataset.t; draw.shop(); }); pick('smode', 'button', b => { dress = b.dataset.k; draw.shop(); }); pick('rtabs', 'button', b => { rankBy = b.dataset.r; draw.rank(); });
   pick('slist', 'button', b => {
